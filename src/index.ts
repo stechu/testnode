@@ -21,6 +21,9 @@ async function main(): Promise<void> {
   await shutdown_wrapper_await();
   console.log('--------------------------------');
   await shutdown_wrapper_no_await();
+  console.log("after call shutdown_wrapper_no_await");
+  await new Promise(resolve => setTimeout(resolve, 2000));
+  console.log("after wait in main");
 }
 
 main().catch(err => {
